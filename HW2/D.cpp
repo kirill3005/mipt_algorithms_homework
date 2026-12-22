@@ -14,15 +14,15 @@ std::vector<uint64_t> Lsd(std::vector<uint64_t>& a, int byte) {
 
   std::vector<uint64_t> sums(cByte);
 
-  for (int i = 0; i < n; i++) {
-    sums[GetByte(a[i], byte)]++;
+  for (int i = 0; i < n; ++i) {
+    ++sums[GetByte(a[i], byte)];
   }
-  for (int i = 1; i < cByte; i++) {
+  for (int i = 1; i < cByte; ++i) {
     sums[i] = sums[i] + sums[i - 1];
   }
-  for (int i = n - 1; i >= 0; i--) {
+  for (int i = n - 1; i >= 0; --i) {
     new_a[sums[GetByte(a[i], byte)] - 1] = a[i];
-    sums[GetByte(a[i], byte)]--;
+    --sums[GetByte(a[i], byte)];
   }
   return new_a;
 }
@@ -31,13 +31,13 @@ int main() {
   int n;
   std::cin >> n;
   std::vector<uint64_t> a(n);
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> a[i];
   }
-  for (int byte = 0; byte < cEight; byte++) {
+  for (int byte = 0; byte < cEight; ++byte) {
     a = Lsd(a, byte);
   }
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cout << a[i] << ' ';
   }
 }
