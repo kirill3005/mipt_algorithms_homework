@@ -10,10 +10,10 @@ int main() {
   std::cin >> n;
   std::vector<int> a(n);
   std::vector<int> b(n);
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> a[i];
   }
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> b[i];
   }
   std::cin >> q;
@@ -21,7 +21,7 @@ int main() {
   int r;
   int m;
   int x;
-  for (int i = 0; i < q; i++) {
+  for (int i = 0; i < q; ++i) {
     std::cin >> x;
     l = 0;
     r = n - 1;
