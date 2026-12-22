@@ -17,12 +17,12 @@ std::vector<std::pair<int, int>> MergeSort(std::vector<std::pair<int, int>> a) {
   }
   int n2 = n / 2;
   std::vector<std::pair<int, int>> b(n2);
-  for (int i = 0; i < n2; i++) {
+  for (int i = 0; i < n2; ++i) {
     b[i] = a[i];
   }
   b = MergeSort(b);
   std::vector<std::pair<int, int>> c(n - n2);
-  for (int i = n2; i < n; i++) {
+  for (int i = n2; i < n; ++i) {
     c[i - n2] = a[i];
   }
   c = MergeSort(c);
@@ -33,21 +33,21 @@ std::vector<std::pair<int, int>> MergeSort(std::vector<std::pair<int, int>> a) {
   while (i < n2 && j < n - n2) {
     if (b[i].first <= c[j].first) {
       new_a[i + j] = b[i];
-      i++;
+      ++i;
     } else {
       new_a[i + j] = c[j];
-      j++;
+      ++j;
     }
   }
 
   while (i < n2) {
     new_a[i + j] = b[i];
-    i++;
+    ++i;
   }
 
   while (j < n - n2) {
     new_a[i + j] = c[j];
-    j++;
+    ++j;
   }
   return new_a;
 }
@@ -57,7 +57,7 @@ int main() {
   std::cin >> n;
   std::vector<std::pair<int, int>> lr(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> lr[i].first >> lr[i].second;
   }
   lr = MergeSort(lr);
@@ -66,7 +66,7 @@ int main() {
   int l = lr[0].first;
   int r = lr[0].second;
 
-  for (int i = 1; i < n; i++) {
+  for (int i = 1; i < n; ++i) {
     if (lr[i].first > r) {
       std::pair<int, int> cur;
       cur.first = l;
@@ -85,7 +85,7 @@ int main() {
   cur.second = r;
   answers.push_back(cur);
   std::cout << (int)answers.size() << '\n';
-  for (int i = 0; i < (int)answers.size(); i++) {
+  for (int i = 0; i < (int)answers.size(); ++i) {
     std::cout << answers[i].first << ' ' << answers[i].second << '\n';
   }
 }
