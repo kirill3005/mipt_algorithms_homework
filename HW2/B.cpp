@@ -21,13 +21,13 @@ int QuickSelect(std::vector<int>& a, int k) {
   std::vector<int> a3;
   b = 0;
   c = 0;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     if (a[i] < x) {
-      b++;
+      ++b;
       a1.push_back(a[i]);
     }
     if (a[i] == x) {
-      c++;
+      ++c;
       a2.push_back(a[i]);
     }
     if (a[i] > x) {
@@ -53,7 +53,7 @@ int main() {
   std::vector<int> a(n);
   a[0] = a0;
   a[1] = a1;
-  for (int i = 2; i < n; i++) {
+  for (int i = 2; i < n; ++i) {
     a[i] = ((a[i - 1] * cMul1) + (a[i - 2] * cMul2)) % cDel;
   }
   int ans = QuickSelect(a, k);
